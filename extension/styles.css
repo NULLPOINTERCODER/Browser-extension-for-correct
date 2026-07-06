@@ -1,0 +1,145 @@
+/* ═══════════════════════════════════════════════════════════════════
+   FixMyEnglish — Floating Button Styles (with Hindi support)
+   Small, unobtrusive, and polished. Fully isolated.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Container ───────────────────────────────────────────────────── */
+.fme-btn-container {
+  position: fixed !important;
+  z-index: 2147483647 !important; /* highest possible — always above page UI */
+  display: flex !important;
+  gap: 6px !important;
+  opacity: 0 !important;
+  transform: translateY(4px) scale(0.95) !important;
+  transition: opacity 0.2s ease, transform 0.2s ease !important;
+  pointer-events: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: none !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+}
+
+.fme-btn-container.fme-visible {
+  opacity: 1 !important;
+  transform: translateY(0) scale(1) !important;
+  pointer-events: auto !important;
+}
+
+/* ── Button base ─────────────────────────────────────────────────── */
+.fme-fix-btn {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding: 5px 13px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 18px !important;
+  color: #fff !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  letter-spacing: 0.01em !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset !important;
+  transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease, opacity 0.2s ease !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  box-sizing: border-box !important;
+  outline: none !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  height: auto !important;
+  min-height: unset !important;
+  width: auto !important;
+  min-width: unset !important;
+}
+
+.fme-fix-btn:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+/* ── Button En (English) ─────────────────────────────────────────── */
+.fme-btn-en {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%) !important;
+  box-shadow: 0 2px 10px rgba(99, 102, 241, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset !important;
+}
+.fme-btn-en:hover {
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%) !important;
+  box-shadow: 0 4px 16px rgba(99, 102, 241, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset !important;
+  transform: translateY(-1px) scale(1.03) !important;
+}
+
+/* ── Button Hi (Hindi) ───────────────────────────────────────────── */
+.fme-btn-hi {
+  background: linear-gradient(135deg, #f97316 0%, #ea580c 100%) !important;
+  box-shadow: 0 2px 10px rgba(249, 115, 22, 0.35),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset !important;
+}
+.fme-btn-hi:hover {
+  background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%) !important;
+  box-shadow: 0 4px 16px rgba(249, 115, 22, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.12) inset !important;
+  transform: translateY(-1px) scale(1.03) !important;
+}
+
+/* ── Loading state ───────────────────────────────────────────────── */
+.fme-fix-btn.fme-loading {
+  pointer-events: none !important;
+  opacity: 0.85 !important;
+  cursor: wait !important;
+}
+
+/* ── Spinner ──────────────────────────────────────────────────────── */
+.fme-spinner {
+  width: 12px !important;
+  height: 12px !important;
+  border: 2px solid rgba(255, 255, 255, 0.3) !important;
+  border-top-color: #fff !important;
+  border-radius: 50% !important;
+  animation: fme-spin 0.55s linear infinite !important;
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+  box-sizing: border-box !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+@keyframes fme-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Error state ─────────────────────────────────────────────────── */
+.fme-fix-btn.fme-error {
+  background: linear-gradient(135deg, #ef4444 0%, #f97316 100%) !important;
+  box-shadow: 0 2px 10px rgba(239, 68, 68, 0.45) !important;
+}
+
+/* ── SVG icon ─────────────────────────────────────────────────────── */
+.fme-fix-btn svg {
+  flex-shrink: 0 !important;
+  display: inline-block !important;
+  vertical-align: middle !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ── Success flash ───────────────────────────────────────────────── */
+.fme-fix-btn.fme-success {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%) !important;
+  box-shadow: 0 2px 10px rgba(16, 185, 129, 0.45) !important;
+}
+
+/* ── Undo state ──────────────────────────────────────────────────── */
+.fme-fix-btn.fme-undo {
+  background: linear-gradient(135deg, #475569 0%, #64748b 100%) !important;
+  box-shadow: 0 2px 10px rgba(71, 85, 105, 0.45) !important;
+}

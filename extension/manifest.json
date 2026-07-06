@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "FixMyEnglish",
+  "version": "1.0.0",
+  "description": "Fix your English grammar before sending messages on WhatsApp Web and Gmail.",
+  "permissions": [
+    "activeTab"
+  ],
+  "host_permissions": [
+    "http://localhost:3000/*",
+    "http://127.0.0.1:3000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://web.whatsapp.com/*"],
+      "js": ["utils.js", "content-whatsapp.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["utils.js", "content-gmail.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
