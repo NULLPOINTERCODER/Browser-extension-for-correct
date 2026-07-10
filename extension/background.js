@@ -9,6 +9,7 @@
  */
 
 const BACKEND_URLS = [
+  'https://browser-extension-for-correct.onrender.com/correct',
   'http://localhost:3000/correct',
   'http://127.0.0.1:3000/correct'
 ];
@@ -72,7 +73,7 @@ async function handleCorrection(message, sendResponse) {
 
   // If all backend URLs failed
   console.error('[FixMyEnglish] All backend URLs failed to respond.');
-  sendResponse({ error: 'Cannot reach backend – is it running on localhost:3000 or 127.0.0.1:3000?' });
+  sendResponse({ error: 'Cannot reach backend – please verify that the backend server is running and online.' });
 }
 
 // Log when service worker starts
