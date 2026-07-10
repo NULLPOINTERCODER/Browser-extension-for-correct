@@ -1,0 +1,8 @@
+{
+  "name": "fixmyenglish-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "package": "node package-extension.js"
+  }
+}

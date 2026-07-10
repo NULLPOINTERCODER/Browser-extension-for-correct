@@ -146,7 +146,7 @@ To change the AI model, edit `MODEL` in `backend/server.js`.
 
 ## Sharing via GitHub (Without Web Store) 🚀
 
-If you want other people to use this extension without publishing it to the Chrome Web Store, you can host the backend on the cloud and share the extension files on GitHub:
+If you want other people to use this extension without publishing it to the Chrome Web Store, you can host the backend on the cloud and share the pre-packaged extension ZIP on GitHub:
 
 1.  **Deploy the backend**: Host the `backend` folder on a cloud provider like [Render](https://render.com) (see Render's guide for deploying Node.js apps). Add your `GROQ_API_KEY` in Render's environment variables.
 2.  **Get your production URL**: Render will give you a public URL (e.g., `https://your-app-name.onrender.com`).
@@ -163,14 +163,20 @@ If you want other people to use this extension without publishing it to the Chro
           'https://your-app-name.onrender.com/correct'
         ];
         ```
-4.  **Push the repository to GitHub**: Ensure the `backend/.env` file is gitignored so your API key remains secure.
+4.  **Package the extension**:
+    *   **Option A (Manual Local Build)**: Run the packaging command in the root folder to generate `extension.zip`:
+        ```bash
+        npm run package
+        ```
+        Then, commit and push `extension.zip` to your repository so users can download it directly.
+    *   **Option B (Automated GitHub Actions)**: Push your changes to the `main` branch or push a version tag (e.g., `git tag v1.0.0 && git push origin v1.0.0`). The included GitHub Actions workflow will automatically bundle the extension and attach `extension.zip` directly to the GitHub release or save it as a workflow artifact.
 5.  **How others install it**:
-    1.  Go to your GitHub repository and click **Code > Download ZIP** (or clone it).
-    2.  Extract the ZIP file on their computer.
+    1.  Download **only** the extension file `extension.zip` from the GitHub Releases page (or download it directly from your repository's raw link: `https://github.com/<your-username>/<your-repo-name>/raw/main/extension.zip`).
+    2.  Extract the `extension.zip` file on your computer.
     3.  Open Chrome and navigate to `chrome://extensions`.
     4.  Enable **Developer mode** (toggle in the top-right).
-    5.  Click **"Load unpacked"** and select the extracted `extension/` folder.
-    6.  It will work immediately on their browser!
+    5.  Click **"Load unpacked"** and select the extracted folder.
+    6.  It will work immediately on your browser! ✅
 
 ---
 
