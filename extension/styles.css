@@ -276,3 +276,19 @@ div[class*="chat-bubble"]:hover p {
   filter: none !important;
 }
 
+/* 8. Chat Input Fields Privacy Blur (WhatsApp, ChatGPT, Gemini, Claude, Slack, Discord, and generic inputs) */
+textarea,
+div[contenteditable="true"],
+div[role="textbox"] {
+  filter: blur(5px) !important;
+  transition: filter 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+textarea:focus,
+textarea:hover,
+div[contenteditable="true"]:focus,
+div[contenteditable="true"]:hover,
+div[role="textbox"]:focus,
+div[role="textbox"]:hover {
+  filter: none !important;
+}
