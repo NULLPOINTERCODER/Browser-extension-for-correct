@@ -26,6 +26,16 @@
       "js": ["utils.js", "content-gmail.js"],
       "css": ["styles.css"],
       "run_at": "document_idle"
+    },
+    {
+      "matches": ["<all_urls>"],
+      "exclude_matches": [
+        "https://web.whatsapp.com/*",
+        "https://mail.google.com/*"
+      ],
+      "js": ["utils.js", "content-generic.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
     }
   ]
 }
