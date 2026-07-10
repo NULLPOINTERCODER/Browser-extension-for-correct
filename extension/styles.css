@@ -198,7 +198,25 @@ div[data-message-author-role]:hover div.font-normal {
   filter: none !important;
 }
 
-/* 3. Claude Privacy Blur */
+/* 3. Gemini Privacy Blur */
+div.query-content,
+div.model-response,
+message-content,
+div.markdown-wrapper,
+.query-text {
+  filter: blur(6px) !important;
+  transition: filter 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div.query-content:hover,
+div.model-response:hover,
+message-content:hover,
+div.markdown-wrapper:hover,
+.query-text:hover {
+  filter: none !important;
+}
+
+/* 4. Claude Privacy Blur */
 div.font-claude-message, 
 div.text-human-message {
   filter: blur(6px) !important;
@@ -210,7 +228,7 @@ div.text-human-message:hover {
   filter: none !important;
 }
 
-/* 4. Slack Privacy Blur */
+/* 5. Slack Privacy Blur */
 span.c-message__body,
 div.c-message__attachment {
   filter: blur(6px) !important;
@@ -222,7 +240,7 @@ div.c-message:hover div.c-message__attachment {
   filter: none !important;
 }
 
-/* 5. Discord Privacy Blur */
+/* 6. Discord Privacy Blur */
 div[class*="messageContent"],
 div[class*="containerCozy"] {
   filter: blur(6px) !important;
@@ -231,6 +249,30 @@ div[class*="containerCozy"] {
 
 div[class*="messageContainer"]:hover div[class*="messageContent"],
 div[class*="messageContainer"]:hover div[class*="containerCozy"] {
+  filter: none !important;
+}
+
+/* 7. Generic/Common Chat Bubbles (For all other chat applications) */
+div[class*="chat-bubble"],
+div[class*="message-bubble"],
+div[class*="chat-message"] span,
+div[class*="chat-message"] p,
+div[class*="message-content"],
+span[class*="message-content"],
+div[class*="chat-bubble"] span,
+div[class*="chat-bubble"] p {
+  filter: blur(6px) !important;
+  transition: filter 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div[class*="chat-bubble"]:hover,
+div[class*="message-bubble"]:hover,
+div[class*="chat-message"]:hover span,
+div[class*="chat-message"]:hover p,
+div[class*="message-content"]:hover,
+span[class*="message-content"]:hover,
+div[class*="chat-bubble"]:hover span,
+div[class*="chat-bubble"]:hover p {
   filter: none !important;
 }
 
