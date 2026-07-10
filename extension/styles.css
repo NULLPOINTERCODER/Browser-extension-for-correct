@@ -143,3 +143,94 @@
   background: linear-gradient(135deg, #475569 0%, #64748b 100%) !important;
   box-shadow: 0 2px 10px rgba(71, 85, 105, 0.45) !important;
 }
+
+/* ── Privacy Blur Features ───────────────────────────────────────── */
+
+/* 1. WhatsApp Web Privacy Blur */
+div.message-in span.selectable-text,
+div.message-out span.selectable-text,
+div.message-in span.copyable-text,
+div.message-out span.copyable-text {
+  filter: blur(6px) !important;
+  transition: filter 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div.message-in:hover span.selectable-text,
+div.message-out:hover span.selectable-text,
+div.message-in:hover span.copyable-text,
+div.message-out:hover span.copyable-text {
+  filter: none !important;
+}
+
+div.message-in div[data-testid*="-message"],
+div.message-out div[data-testid*="-message"] {
+  filter: blur(8px) !important;
+  transition: filter 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div.message-in:hover div[data-testid*="-message"],
+div.message-out:hover div[data-testid*="-message"] {
+  filter: none !important;
+}
+
+div[data-testid="chat-list"] span[data-testid="chat-title"],
+div[data-testid="chat-list"] span[data-testid="last-msg-status"],
+div[data-testid="chat-list"] div[data-testid="last-msg-container"] {
+  filter: blur(5px) !important;
+  transition: filter 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div[data-testid="chat-list"] div[role="row"]:hover span[data-testid="chat-title"],
+div[data-testid="chat-list"] div[role="row"]:hover span[data-testid="last-msg-status"],
+div[data-testid="chat-list"] div[role="row"]:hover div[data-testid="last-msg-container"] {
+  filter: none !important;
+}
+
+/* 2. ChatGPT Privacy Blur */
+div[data-message-author-role] div.markdown,
+div[data-message-author-role] div.font-normal {
+  filter: blur(6px) !important;
+  transition: filter 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div[data-message-author-role]:hover div.markdown,
+div[data-message-author-role]:hover div.font-normal {
+  filter: none !important;
+}
+
+/* 3. Claude Privacy Blur */
+div.font-claude-message, 
+div.text-human-message {
+  filter: blur(6px) !important;
+  transition: filter 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div.font-claude-message:hover, 
+div.text-human-message:hover {
+  filter: none !important;
+}
+
+/* 4. Slack Privacy Blur */
+span.c-message__body,
+div.c-message__attachment {
+  filter: blur(6px) !important;
+  transition: filter 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div.c-message:hover span.c-message__body,
+div.c-message:hover div.c-message__attachment {
+  filter: none !important;
+}
+
+/* 5. Discord Privacy Blur */
+div[class*="messageContent"],
+div[class*="containerCozy"] {
+  filter: blur(6px) !important;
+  transition: filter 0.18s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+div[class*="messageContainer"]:hover div[class*="messageContent"],
+div[class*="messageContainer"]:hover div[class*="containerCozy"] {
+  filter: none !important;
+}
+
